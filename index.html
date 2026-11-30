@@ -40,6 +40,14 @@
     .wordmark { justify-content: center; width: 44px; min-height: 44px; margin-right: auto; }
     .wordmark img { width: 38px; height: 38px; object-fit: contain; }
     .wordmark:hover img { filter: brightness(1.18); }
+    nav .terminal-link {
+      min-height: 28px;
+      padding-inline: 8px;
+      border: 1px solid var(--olive);
+      color: var(--olive);
+      text-decoration: none;
+    }
+    nav .terminal-link:hover { background: var(--olive); color: var(--background); }
     img { display: block; max-width: 100%; height: auto; }
     h1, h2, p, figure { margin: 0; }
     h1 {
@@ -127,6 +135,7 @@
           <img src="/home-avatar.webp" width="160" height="160" alt="">
         </a>
         <a href="/p/">Proxy</a>
+        <a class="terminal-link" href="/hq/">Terminals</a>
         <a href="https://github.com/WaffleKraken">GitHub</a>
         <button class="nav-button" type="button" id="cloak" title="Reopen this site in an about:blank tab">Cloak URL</button>
       </nav>
