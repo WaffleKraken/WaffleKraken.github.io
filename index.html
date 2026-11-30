@@ -40,6 +40,14 @@
     }
     .navbar a { color: var(--muted); }
     .navbar a:hover { color: var(--fg); }
+    .navbtn {
+      background: none; border: 0; padding: 0; cursor: pointer;
+      font: inherit; color: var(--banner);
+    }
+    .navbtn:hover { text-decoration: underline; }
+    .navbtn:focus-visible { outline: 1px dotted var(--fg); }
+    .cloak-msg { display: block; clear: both; color: var(--banner); }
+    .cloak-msg:empty { display: none; }
 
     .board-title {
       text-align: center;
@@ -113,7 +121,8 @@
 <body>
   <div class="navbar">
     [<a href="#p1">wk</a> / <a href="https://github.com/WaffleKraken" rel="noopener">gh</a>]
-    <span style="float:right">[<a href="#bottom">Bottom</a>]</span>
+    <span style="float:right">[<button type="button" id="cloak" class="navbtn" title="Reopen this site in an about:blank tab">cloak url</button>] [<a href="#bottom">Bottom</a>]</span>
+    <span id="cloak-msg" class="cloak-msg" role="status"></span>
   </div>
 
   <div class="board-title">
@@ -264,5 +273,40 @@
     <p>Mai Sakurajima art from the official Bunny Girl Senpai anime site. Marin Kitagawa from the My Dress-Up Darling vol. 1 cover (Square Enix). Trollface by Carlos Ramirez.</p>
     <p>© 2026 WaffleKraken</p>
   </div>
+
+  <script>
+    // "cloak url": reopens this site inside an about:blank tab so the address bar
+    // shows about:blank, then sends the original tab to Google.
+    (function () {
+      var button = document.getElementById('cloak');
+      var msg = document.getElementById('cloak-msg');
+      var REDIRECT_URL = 'https://www.google.com/';
+      var isCloaked = window.self !== window.top;
+
+      if (isCloaked) {
+        button.textContent = 'cloaked';
+        button.disabled = true;
+        return;
+      }
+
+      button.addEventListener('click', function () {
+        var tab = window.open('about:blank', '_blank');
+        if (!tab) {
+          msg.textContent = 'popup blocked: allow popups for this site, then try again.';
+          return;
+        }
+        var doc = tab.document;
+        doc.title = 'about:blank';
+        doc.body.style.margin = '0';
+        doc.body.style.background = '#1d1f21';
+        var frame = doc.createElement('iframe');
+        frame.src = window.location.href.split('#')[0];
+        frame.title = 'site';
+        frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;';
+        doc.body.appendChild(frame);
+        window.location.replace(REDIRECT_URL);
+      });
+    })();
+  </script>
 </body>
 </html>
