@@ -97,6 +97,8 @@
     .nav-button:disabled { cursor: default; text-decoration: none; }
     .status { display: block; color: var(--red); }
     .status:not(:empty) { padding-bottom: 6px; }
+    #dashboard { margin-top: 18px; }
+    #dashboard-frame { display: block; width: 100%; height: 830px; border: 0; }
     .section {
       margin-top: 18px;
       padding-block: 10px 0;
@@ -134,7 +136,7 @@
           <img src="/home-avatar.webp" width="160" height="160" alt="">
         </a>
         <a href="/p/">Proxy</a>
-        <a href="/wk/status/">Status</a>
+        <a href="#dashboard">Dashboard</a>
         <a class="terminal-link" href="/hq/">Terminals</a>
         <a href="https://github.com/WaffleKraken">GitHub</a>
         <button class="nav-button" type="button" id="cloak" title="Reopen this site in an about:blank tab">Cloak URL</button>
@@ -152,6 +154,10 @@
       <a class="hero-art" href="/pavilion-pointing.webp">
         <img src="/pavilion-pointing.webp" width="1080" height="720" alt="Two hand-drawn figures point at a flaming HP Pavilion with Pepe the Frog on its screen">
       </a>
+    </section>
+
+    <section id="dashboard" aria-label="Pavilion dashboard">
+      <iframe id="dashboard-frame" src="/wk/status/?embed=1" title="Pavilion dashboard"></iframe>
     </section>
 
     <section class="section" aria-labelledby="setup">
@@ -188,6 +194,22 @@
   <footer class="shell">
     <p>© 2026 WaffleKraken</p>
   </footer>
+
+  <script type="module">
+    const frame = document.getElementById("dashboard-frame");
+    let observer;
+
+    frame.addEventListener("load", () => {
+      observer?.disconnect();
+      const dashboard = frame.contentDocument?.querySelector("main");
+      if (!dashboard) return;
+
+      observer = new ResizeObserver(() => {
+        frame.style.height = `${Math.ceil(dashboard.getBoundingClientRect().height)}px`;
+      });
+      observer.observe(dashboard, { box: "border-box" });
+    });
+  </script>
 
   <script>
     // "cloak url": reopens this site inside an about:blank tab so the address bar

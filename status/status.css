@@ -19,6 +19,8 @@ nav a { display: inline-flex; min-height: 44px; align-items: center; color: var(
 a:hover { color: var(--red); }
 a:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
 main { padding-block: 24px 36px; }
+.embedded .masthead { display: none; }
+.embedded main { width: 100%; padding-block: 0; }
 .title { border-top: 2px solid var(--red); padding-top: 12px; }
 h1 { margin: 0; color: var(--red); font: bold clamp(27px, 5vw, 36px)/1.15 Tahoma, sans-serif; }
 h2 { margin: 18px 0 6px; color: var(--purple); font-size: 15px; }
