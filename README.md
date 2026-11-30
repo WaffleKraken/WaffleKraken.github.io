@@ -2,15 +2,12 @@
 
 Source for [wafflekraken.dev](https://wafflekraken.dev).
 
-It's plain HTML and CSS with no build step. The site is self-hosted on a home server (Ubuntu Server, Caddy, Cloudflare Tunnel) and is password-protected.
+It's plain HTML and CSS with no build step. Pavilion serves the public landing page from `public/index.html` and the password-protected site from `index.html`.
 
 ## Updating the site
 
-1. Edit `index.html` and push to `main`.
-2. Pull the change onto the server:
+Push to `main` to publish. Pavilion checks GitHub every minute and fast-forwards the site checkout when it is clean.
 
-   ```bash
-   ssh pavilion 'cd /var/www/wafflekraken.dev && git pull'
-   ```
+Check the latest deployment with `ssh pavilion 'journalctl --user -u wafflekraken-site-deploy.service -n 20'`.
 
 `CNAME` holds the custom domain from when the site ran on GitHub Pages. The server hides it, along with this README and the `.git` folder.
