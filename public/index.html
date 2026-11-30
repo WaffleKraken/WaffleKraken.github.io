@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>/wk/ - WaffleKraken</title>
+  <meta name="description" content="WaffleKraken's self-hosted corner of the internet.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg: #1d1f21; --post: #282a2e; --line: #373b41; --fg: #c5c8c6;
+      --muted: #707880; --green: #b5bd68; --link: #81a2be; --red: #cc6666; --subject: #b294bb;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--bg); color: var(--fg);
+      font: 13px/1.45 arial, helvetica, sans-serif;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--red); text-decoration: underline; }
+    .navbar { padding: 4px 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .navbar a { color: var(--muted); }
+    header { text-align: center; margin: 24px 8px 4px; }
+    header h1 { margin: 0; font: bold 28px/1.1 tahoma, sans-serif; letter-spacing: -1px; color: var(--red); }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; width: 100%; }
+    main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 0 12px; }
+    .post { background: var(--post); border: 1px solid var(--line); border-left: 0; border-top: 0; padding: 8px 10px; overflow: hidden; }
+    .post-info { margin-bottom: 6px; }
+    .subject { color: var(--subject); font-weight: bold; }
+    .name { color: var(--green); font-weight: bold; }
+    .thumb { float: left; margin: 2px 16px 4px 0; width: 160px; height: auto; }
+    .greentext { color: var(--green); margin: 0; }
+    .message p { margin: 0; }
+    .enter {
+      display: inline-block; margin-top: 12px; padding: 6px 16px;
+      border: 1px solid var(--green); border-radius: 3px; color: var(--green); font-weight: bold;
+    }
+    .enter:hover { background: var(--green); color: var(--bg); text-decoration: none; }
+    .clear { clear: both; }
+    footer { text-align: center; color: var(--muted); font-size: 11px; padding: 16px 8px 24px; }
+    @media (max-width: 520px) { .thumb { float: none; display: block; margin: 0 0 8px; } }
+  </style>
+</head>
+<body>
+  <div class="navbar">[<a href="/">wk</a> / <a href="https://github.com/WaffleKraken" rel="noopener">gh</a>]</div>
+  <header>
+    <h1>/wk/ - WaffleKraken</h1>
+    <p>self-hosted on a laptop in my room.</p>
+  </header>
+  <hr>
+  <main>
+    <article class="post">
+      <img class="thumb" src="/trollface.png" width="222" height="180" alt="Trollface">
+      <div class="post-info">
+        <span class="subject">board is locked</span>
+        <span class="name">WaffleKraken</span>
+      </div>
+      <div class="message">
+        <p class="greentext">&gt;be you</p>
+        <p class="greentext">&gt;find wafflekraken.dev</p>
+        <p class="greentext">&gt;no password</p>
+        <p class="greentext">&gt;mfw</p>
+        <br>
+        <p>the board and the proxy are invite only. if you have the password, come in. if not, check out my GitHub.</p>
+        <a class="enter" href="/wk/">enter the board &gt;&gt;</a>
+      </div>
+      <div class="clear"></div>
+    </article>
+  </main>
+  <footer>
+    <p>Trollface by Carlos Ramirez. © 2026 WaffleKraken</p>
+  </footer>
+</body>
+</html>
