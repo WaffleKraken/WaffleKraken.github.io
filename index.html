@@ -40,6 +40,13 @@
     }
     .navbar a { color: var(--muted); }
     .navbar a:hover { color: var(--fg); }
+    .navbar a.proxy-link { color: var(--greentext); font-weight: bold; }
+    .proxy-btn {
+      display: inline-block; margin-top: 8px; padding: 6px 14px;
+      background: var(--bg); border: 1px solid var(--greentext); border-radius: 3px;
+      color: var(--greentext); font-weight: bold;
+    }
+    .proxy-btn:hover { background: var(--greentext); color: var(--bg); text-decoration: none; }
     .navbtn {
       background: none; border: 0; padding: 0; cursor: pointer;
       font: inherit; color: var(--banner);
@@ -120,7 +127,7 @@
 </head>
 <body>
   <div class="navbar">
-    [<a href="#p1">wk</a> / <a href="https://github.com/WaffleKraken" rel="noopener">gh</a>]
+    [<a href="#p1">wk</a> / <a href="https://github.com/WaffleKraken" rel="noopener">gh</a> / <a href="https://proxy.wafflekraken.dev/" class="proxy-link">proxy</a>]
     <span style="float:right">[<button type="button" id="cloak" class="navbtn" title="Reopen this site in an about:blank tab">cloak url</button>] [<a href="#bottom">Bottom</a>]</span>
     <span id="cloak-msg" class="cloak-msg" role="status"></span>
   </div>
@@ -156,6 +163,23 @@
       </div>
       <div class="clear"></div>
     </article>
+
+    <!-- proxy -->
+    <div><span class="side-arrows">&gt;&gt;</span>
+      <article class="post reply" id="p8">
+        <div class="post-info">
+          <span class="subject">proxy</span>
+          <span class="name">WaffleKraken</span>
+          <span class="dateno">11/30/26(Mon)00:00:30</span>
+          <span class="no"><a href="#p8">No.8</a></span>
+        </div>
+        <div class="message">
+          <p class="greentext">&gt;browse anything through my home connection</p>
+          <p class="greentext">&gt;separate password, it's proxprox</p>
+          <a class="proxy-btn" href="https://proxy.wafflekraken.dev/">open proxy &gt;&gt;</a>
+        </div>
+      </article>
+    </div>
 
     <!-- soyjaks -->
     <div><span class="side-arrows">&gt;&gt;</span>
