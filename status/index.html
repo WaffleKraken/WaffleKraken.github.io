@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pavilion status · WaffleKraken</title>
+  <link rel="stylesheet" href="status.css">
+  <script type="module" src="status.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <nav class="shell" aria-label="Main">
+      <a href="/wk/">← Back to /wk/</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <div class="title">
+      <h1>Pavilion status</h1>
+      <p id="snapshot-status" role="status">Loading server data…</p>
+    </div>
+    <section aria-labelledby="power-title">
+      <h2 id="power-title">Power at the wall</h2>
+      <div class="panel">
+        <div class="power-heading">
+          <div>
+            <p class="reading" id="live-watts">—</p>
+            <p id="meter-status" class="muted">Waiting for readings</p>
+          </div>
+          <p id="rate" class="muted"></p>
+        </div>
+        <figure id="history" hidden>
+          <figcaption>Last 24 hours <span class="muted">· 5-minute averages</span></figcaption>
+          <canvas id="power-chart" role="img" aria-label="Power draw in watts over the last 24 hours"></canvas>
+          <div class="chart-times" aria-hidden="true">
+            <span>24h ago</span><span>12h ago</span><span>Now</span>
+          </div>
+          <p id="chart-summary" class="muted"></p>
+        </figure>
+        <table>
+          <caption class="sr-only">Energy used and estimated cost</caption>
+          <thead><tr><th scope="col">Period</th><th scope="col">Energy</th><th scope="col">Est. cost</th></tr></thead>
+          <tbody>
+            <tr id="today"><th scope="row">Today <small>server time</small></th><td>—</td><td>—</td></tr>
+            <tr id="week"><th scope="row">Last 7 days</th><td>—</td><td>—</td></tr>
+            <tr id="month"><th scope="row">Last 30 days</th><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p id="coverage" class="muted" hidden>Partial totals cover the readings available for that period.</p>
+      </div>
+    </section>
+    <section aria-labelledby="health-title">
+      <h2 id="health-title">Server health</h2>
+      <dl class="metrics">
+        <div class="panel"><dt>Uptime</dt><dd id="uptime">—</dd></div>
+        <div class="panel"><dt>CPU temperature</dt><dd id="temperature">—</dd></div>
+        <div class="panel"><dt>System disk used</dt><dd id="disk">—</dd></div>
+      </dl>
+      <dl class="panel services">
+        <div><dt>Caddy</dt><dd id="caddy">—</dd></div>
+        <div><dt>Cloudflare Tunnel</dt><dd id="cloudflared">—</dd></div>
+        <div><dt>Web proxy</dt><dd id="wkproxy">—</dd></div>
+        <div><dt>Tailscale</dt><dd id="tailscaled">—</dd></div>
+      </dl>
+    </section>
+    <noscript>This dashboard needs JavaScript to read the latest server data.</noscript>
+  </main>
+</body>
+</html>
