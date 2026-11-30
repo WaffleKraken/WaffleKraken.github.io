@@ -48,7 +48,7 @@
     }
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 144px;
+      grid-template-columns: minmax(0, 1fr) 220px;
       align-items: center;
       gap: 20px;
       margin-top: 24px;
@@ -74,8 +74,8 @@
       color: var(--muted);
       font-size: 11px;
     }
-    @media (max-width: 430px) {
-      .hero { grid-template-columns: minmax(0, 1fr) 86px; gap: 10px; padding: 12px; }
+    @media (max-width: 510px) {
+      .hero { grid-template-columns: minmax(0, 1fr) clamp(86px, 28vw, 144px); gap: 10px; padding: 12px; }
     }
     .enter {
       display: inline-flex;
@@ -105,8 +105,8 @@
         <p class="intro">Self-hosted on an old HP laptop. The rest of the site is invite-only.</p>
         <a class="enter" href="/wk/">Enter the site</a>
       </div>
-      <a class="hero-art" href="/pavilion-on-fire.webp">
-        <img src="/pavilion-on-fire.webp" width="900" height="900" alt="Silver HP Pavilion surrounded by flames, with Pepe the Frog on the screen">
+      <a class="hero-art" href="/pavilion-pointing.webp">
+        <img src="/pavilion-pointing.webp" width="1080" height="720" alt="Two hand-drawn figures point at a flaming HP Pavilion with Pepe the Frog on its screen">
       </a>
     </section>
   </main>
