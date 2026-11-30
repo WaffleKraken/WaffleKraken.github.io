@@ -3,144 +3,266 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WaffleKraken</title>
-  <meta name="description" content="WaffleKraken's corner of the internet, self-hosted.">
+  <title>/wk/ - WaffleKraken</title>
   <meta name="robots" content="noindex, nofollow">
   <style>
     :root {
-      --bg: #faf7f2;
-      --panel: #f2ece3;
-      --line: #e2d9cc;
-      --fg: #1d1b19;
-      --muted: #6b655d;
-      --accent: #c46a1b;
-      --ok: #2f8a4c;
-      --radius: 14px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #161412;
-        --panel: #1f1c19;
-        --line: #2e2a25;
-        --fg: #ece7e0;
-        --muted: #9a938a;
-        --accent: #e8913f;
-        --ok: #5cc27e;
-      }
+      --bg: #1d1f21;
+      --post: #282a2e;
+      --post-line: #373b41;
+      --fg: #c5c8c6;
+      --muted: #707880;
+      --subject: #b294bb;
+      --name: #b5bd68;
+      --greentext: #b5bd68;
+      --link: #81a2be;
+      --quote: #5f89ac;
+      --banner: #cc6666;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       background: var(--bg);
       color: var(--fg);
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      line-height: 1.6;
+      font: 13px/1.45 arial, helvetica, sans-serif;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--banner); text-decoration: underline; }
+    a:focus-visible { outline: 1px dotted var(--fg); }
 
-    .wrap { width: 100%; max-width: 44rem; margin: 0 auto; padding: 0 20px; }
-
-    header { border-bottom: 1px solid var(--line); }
-    header .wrap {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding-top: 16px; padding-bottom: 16px;
+    .navbar {
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--post-line);
+      color: var(--muted);
+      font-size: 12px;
     }
-    .brand { font-weight: 700; letter-spacing: -0.01em; color: var(--fg); }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.75rem; color: var(--muted);
-      border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
-      white-space: nowrap;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    .navbar a { color: var(--muted); }
+    .navbar a:hover { color: var(--fg); }
 
-    main { flex: 1; padding: 56px 0 40px; }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 7vw, 3.25rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
+    .board-title {
+      text-align: center;
+      margin: 20px 8px 4px;
     }
-    .lede { margin: 0 0 32px; color: var(--muted); max-width: 34rem; }
-
-    h2 {
-      margin: 40px 0 12px;
-      font-size: 0.8rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+    .board-title h1 {
+      margin: 0;
+      font: bold 28px/1.1 tahoma, sans-serif;
+      letter-spacing: -1px;
+      color: var(--banner);
     }
-    .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-    .card {
-      display: block; padding: 16px 18px;
-      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-      color: var(--fg); transition: border-color 120ms ease, transform 120ms ease;
+    .board-title p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    hr { border: 0; border-top: 1px solid var(--post-line); margin: 12px 0; }
+
+    .thread { max-width: 1000px; padding: 0 12px 24px; }
+    .post {
+      display: block;
+      margin: 4px 0;
+      padding: 4px 8px 8px;
+      overflow: hidden;
     }
-    .card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
-    .card strong { display: block; margin-bottom: 4px; }
-    .card span { color: var(--muted); font-size: 0.875rem; }
-    .card .go { color: var(--accent); }
-
-    .stack {
-      margin: 0; padding: 16px 18px;
-      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-      list-style: none; font-size: 0.875rem;
+    .post.reply {
+      display: inline-block;
+      min-width: min(100%, 560px);
+      background: var(--post);
+      border: 1px solid var(--post-line);
+      border-left: none;
+      border-top: none;
+      max-width: 100%;
     }
-    .stack li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
-    .stack li + li { border-top: 1px dashed var(--line); }
-    .stack .k { color: var(--muted); }
+    .side-arrows { float: left; color: var(--post-line); margin: 4px 4px 0 0; }
+    .post-info { margin-bottom: 4px; }
+    .subject { color: var(--subject); font-weight: bold; }
+    .name { color: var(--name); font-weight: bold; }
+    .trip { color: var(--muted); }
+    .dateno { color: var(--fg); }
+    .no a { color: var(--fg); }
+    .file-info { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .file-info a { color: var(--link); }
+    .thumb {
+      float: left;
+      margin: 2px 16px 4px 0;
+      max-width: 220px;
+      height: auto;
+      border: 0;
+    }
+    .thumb.wide { max-width: 280px; }
+    .message { margin: 8px 0 0; overflow-wrap: anywhere; }
+    .message p { margin: 0; }
+    .greentext { color: var(--greentext); }
+    .quotelink { color: var(--quote); text-decoration: underline; }
+    .spoiler { background: #000; color: #000; padding: 0 2px; }
+    .spoiler:hover, .spoiler:focus { color: #fff; }
+    .clear { clear: both; }
 
-    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
-    footer .wrap { padding-top: 16px; padding-bottom: 24px; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 12px 8px 24px;
+    }
+    .footer p { margin: 2px 0; }
 
-    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+    @media (max-width: 560px) {
+      .thumb, .thumb.wide { float: none; display: block; max-width: 100%; margin: 4px 0; }
+      .side-arrows { display: none; }
+      .post.reply { display: block; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <span class="brand">wafflekraken.dev</span>
-      <span class="pill" title="This page is served from a home server"><span class="dot" aria-hidden="true"></span>self-hosted</span>
+  <div class="navbar">
+    [<a href="#p1">wk</a> / <a href="https://github.com/WaffleKraken" rel="noopener">gh</a>]
+    <span style="float:right">[<a href="#bottom">Bottom</a>]</span>
+  </div>
+
+  <div class="board-title">
+    <h1>/wk/ - WaffleKraken</h1>
+    <p>self-hosted on a laptop in my room. if it's down, so is the laptop.</p>
+  </div>
+  <hr>
+
+  <main class="thread">
+    <!-- OP -->
+    <article class="post op" id="p1">
+      <div class="file-info">File: <a href="img/trollface.png">trollface.png</a> (3 KB, 222x180)</div>
+      <a href="img/trollface.png"><img class="thumb" src="img/trollface.png" width="222" height="180" alt="Trollface"></a>
+      <div class="post-info">
+        <span class="subject">welcome to my site</span>
+        <span class="name">WaffleKraken</span>
+        <span class="dateno">11/29/26(Sun)23:59:59</span>
+        <span class="no"><a href="#p1">No.1</a></span>
+      </div>
+      <div class="message">
+        <p class="greentext">&gt;be me</p>
+        <p class="greentext">&gt;find old HP laptop collecting dust</p>
+        <p class="greentext">&gt;wipe windows, install ubuntu server</p>
+        <p class="greentext">&gt;installer hangs twice</p>
+        <p class="greentext">&gt;wifi card hates linux</p>
+        <p class="greentext">&gt;fix it anyway</p>
+        <p class="greentext">&gt;site now runs out of my room through a cloudflare tunnel</p>
+        <p class="greentext">&gt;mfw it actually works</p>
+        <br>
+        <p>problem?</p>
+      </div>
+      <div class="clear"></div>
+    </article>
+
+    <!-- soyjaks -->
+    <div><span class="side-arrows">&gt;&gt;</span>
+      <article class="post reply" id="p2">
+        <div class="post-info">
+          <span class="name">Anonymous</span>
+          <span class="dateno">11/30/26(Mon)00:01:12</span>
+          <span class="no"><a href="#p2">No.2</a></span>
+        </div>
+        <div class="file-info">File: <a href="img/soyjaks.png">soyjaks.png</a> (101 KB, 800x433)</div>
+        <a href="img/soyjaks.png"><img class="thumb wide" src="img/soyjaks.png" width="800" height="433" alt="Two pointing soyjaks" loading="lazy"></a>
+        <div class="message">
+          <p><a class="quotelink" href="#p1">&gt;&gt;1</a></p>
+          <p class="greentext">&gt;he self-hosts instead of using github pages</p>
+          <p>NOOOOO YOU CAN'T JUST RUN A SERVER ON A 5400RPM HARD DRIVE</p>
+        </div>
+        <div class="clear"></div>
+      </article>
     </div>
-  </header>
 
-  <main>
-    <div class="wrap">
-      <h1>Hi, I'm WaffleKraken.</h1>
-      <p class="lede">Welcome to my corner of the internet. This page runs on an old HP laptop turned home server, so if it's down, the laptop probably is too.</p>
+    <!-- reply to soyjak -->
+    <div><span class="side-arrows">&gt;&gt;</span>
+      <article class="post reply" id="p3">
+        <div class="post-info">
+          <span class="name">WaffleKraken</span>
+          <span class="dateno">11/30/26(Mon)00:01:45</span>
+          <span class="no"><a href="#p3">No.3</a></span>
+        </div>
+        <div class="message">
+          <p><a class="quotelink" href="#p2">&gt;&gt;2</a></p>
+          <p>haha laptop go brrr</p>
+        </div>
+      </article>
+    </div>
 
-      <h2>Find me</h2>
-      <div class="cards">
-        <a class="card" href="https://github.com/WaffleKraken" rel="noopener">
-          <strong>GitHub</strong>
-          <span>Code and projects <span class="go">→</span></span>
-        </a>
-      </div>
+    <!-- Mai -->
+    <div><span class="side-arrows">&gt;&gt;</span>
+      <article class="post reply" id="p4">
+        <div class="post-info">
+          <span class="subject">best girl thread</span>
+          <span class="name">WaffleKraken</span>
+          <span class="dateno">11/30/26(Mon)00:03:20</span>
+          <span class="no"><a href="#p4">No.4</a></span>
+        </div>
+        <div class="file-info">File: <a href="img/mai.png">mai_sakurajima.png</a> (85 KB, 191x600)</div>
+        <a href="img/mai.png"><img class="thumb" src="img/mai.png" width="191" height="600" alt="Mai Sakurajima in her school uniform" loading="lazy" style="max-width:120px"></a>
+        <div class="message">
+          <p class="greentext">&gt;Mai Sakurajima</p>
+          <p class="greentext">&gt;Rascal Does Not Dream of Bunny Girl Senpai</p>
+          <p>senpai stays undefeated. no further questions.</p>
+        </div>
+        <div class="clear"></div>
+      </article>
+    </div>
 
-      <h2>Things I've built</h2>
-      <div class="cards">
-        <a class="card" href="https://chamigolf.github.io/" rel="noopener">
-          <strong>ChamiGolf</strong>
-          <span>A Chaminade-themed golf game <span class="go">→</span></span>
-        </a>
-      </div>
+    <!-- Marin -->
+    <div><span class="side-arrows">&gt;&gt;</span>
+      <article class="post reply" id="p5">
+        <div class="post-info">
+          <span class="name">WaffleKraken</span>
+          <span class="dateno">11/30/26(Mon)00:04:02</span>
+          <span class="no"><a href="#p5">No.5</a></span>
+        </div>
+        <div class="file-info">File: <a href="img/marin.jpg">marin_kitagawa.jpg</a> (132 KB, 265x377)</div>
+        <a href="img/marin.jpg"><img class="thumb" src="img/marin.jpg" width="265" height="377" alt="Marin Kitagawa on the cover of My Dress-Up Darling volume 1" loading="lazy" style="max-width:150px"></a>
+        <div class="message">
+          <p><a class="quotelink" href="#p4">&gt;&gt;4</a></p>
+          <p class="greentext">&gt;Marin Kitagawa</p>
+          <p class="greentext">&gt;My Dress-Up Darling</p>
+          <p>tier list is settled. <span class="spoiler" tabindex="0">it's a tie.</span></p>
+        </div>
+        <div class="clear"></div>
+      </article>
+    </div>
 
-      <h2>How this site runs</h2>
-      <ul class="stack">
-        <li><span class="k">Server</span><span>HP Pavilion laptop</span></li>
-        <li><span class="k">OS</span><span>Ubuntu Server 26.04 LTS</span></li>
-        <li><span class="k">Web server</span><span>Caddy</span></li>
-        <li><span class="k">Front door</span><span>Cloudflare Tunnel</span></li>
-      </ul>
+    <!-- links -->
+    <div><span class="side-arrows">&gt;&gt;</span>
+      <article class="post reply" id="p6">
+        <div class="post-info">
+          <span class="subject">links</span>
+          <span class="name">WaffleKraken</span>
+          <span class="dateno">11/30/26(Mon)00:05:00</span>
+          <span class="no"><a href="#p6">No.6</a></span>
+        </div>
+        <div class="message">
+          <p class="greentext">&gt;code</p>
+          <p><a href="https://github.com/WaffleKraken" rel="noopener">github.com/WaffleKraken</a></p>
+        </div>
+      </article>
+    </div>
+
+    <!-- specs -->
+    <div><span class="side-arrows">&gt;&gt;</span>
+      <article class="post reply" id="p7">
+        <div class="post-info">
+          <span class="subject">/g/ specs</span>
+          <span class="name">WaffleKraken</span>
+          <span class="dateno">11/30/26(Mon)00:06:09</span>
+          <span class="no"><a href="#p7">No.7</a></span>
+        </div>
+        <div class="message">
+          <p class="greentext">&gt;server: HP Pavilion laptop, lid closed</p>
+          <p class="greentext">&gt;os: Ubuntu Server 26.04 LTS</p>
+          <p class="greentext">&gt;web server: Caddy</p>
+          <p class="greentext">&gt;front door: Cloudflare Tunnel</p>
+          <p class="greentext">&gt;storage: a 5400rpm hard drive, pray for it</p>
+        </div>
+      </article>
     </div>
   </main>
 
-  <footer>
-    <div class="wrap">© 2026 WaffleKraken</div>
-  </footer>
+  <hr>
+  <div class="footer" id="bottom">
+    <p>All trademarks and copyrights on this page are owned by their respective parties.</p>
+    <p>Mai Sakurajima art from the official Bunny Girl Senpai anime site. Marin Kitagawa from the My Dress-Up Darling vol. 1 cover (Square Enix). Trollface by Carlos Ramirez.</p>
+    <p>© 2026 WaffleKraken</p>
+  </div>
 </body>
 </html>
